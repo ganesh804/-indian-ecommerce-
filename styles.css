@@ -353,24 +353,6 @@ body {
   justify-content: center;
 }
 
-.journey-model-stage::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 2.5%;
-  transform: translateX(-50%);
-  width: 64%;
-  height: 34px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center,
-      rgba(0, 0, 0, 0.22) 0%,
-      rgba(0, 0, 0, 0.09) 45%,
-      rgba(0, 0, 0, 0) 76%);
-  filter: blur(7px);
-  z-index: 0;
-  pointer-events: none;
-}
-
 .journey-model-img {
   position: relative;
   z-index: 1;
