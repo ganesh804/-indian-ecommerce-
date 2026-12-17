@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VASTRA — Try the Look | Indian Runway Lookbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=79" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <a href="#" class="brand-logo" aria-label="VASTRA Home">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M4 6L14 23L24 6H19.5L14 15.6L8.5 6H4Z" fill="#111111" />
+        <circle cx="14" cy="5.5" r="2" fill="#111111" />
+      </svg>
+      <span class="brand-name">VASTRA</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#home" data-nav="home" class="active">Home</a>
+      <a href="#men" data-nav="men">Men</a>
+      <a href="#women" data-nav="women">Women</a>
+      <a href="#culture" data-nav="culture">Culture</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="search-pill" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input type="search" placeholder="Search" aria-label="Search products" id="searchInput" />
+      </div>
+
+      <button class="icon-btn" aria-label="Account" title="Account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c0-3.8 3.6-6 8-6s8 2.2 8 6" />
+        </svg>
+      </button>
+
+      <button class="icon-btn bag-trigger" id="bagTrigger" aria-label="Open shopping bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 7h12l1 13H5L6 7Z" />
+          <path d="M9 7a3 3 0 0 1 6 0" />
+        </svg>
+        <span class="bag-badge" id="bagCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Home Hero Page + 10-Region Scroll Journey -->
+  <div id="homeView">
+  <section class="home-hero" aria-label="VASTRA Home">
+    <div class="hero-centered">
+      <div class="hero-welcome">
+        <p class="welcome-kicker">WELCOME TO</p>
+        <h1 class="welcome-sub">
+          A World of Indian Heritage<br />
+          and Cultural E Commerce Brand
+        </h1>
+        <div class="brand-display" aria-label="VASTRA">V A S T R A</div>
+        <p class="brand-tagline">WHERE TRADITION MEETS TOMORROW</p>
+      </div>
+
+      <div class="hero-cta-wrap">
+        <button class="hero-outline-cta" id="exploreCollectionBtn" type="button">
+          <span>Explore Our Collection</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Full-Width Soft-Focus Royal Palace Background -->
+    <div class="hero-palace-stage" id="heroPalaceStage">
+      <img
+        src="assets/palace-hero.jpg?v=26"
+        alt="Grand sunlit Mysore Palace architectural background"
+        class="hero-palace-img"
+        id="heroPalaceImg"
+      />
+    </div>
+
+    <!-- Hero Model Cutout (Right Side) -->
+    <div class="hero-model-wrap" aria-hidden="true">
+      <img
+        src="assets/home-model.png?v=79"
+        alt=""
+        class="hero-model-img"
+      />
+    </div>
+  </section>
+
+  <!-- 10-Region Scroll Storytelling Journey -->
+  <section class="heritage-journey" id="heritageJourney" aria-label="10 Regional Models Journey">
+    <div class="journey-scenes" id="journeyScenes"></div>
+
+    <!-- Discreet Right-Side Scroll Progress Indicator -->
+    <aside class="journey-progress hidden" id="journeyProgress" aria-label="Scene progress">
+      <span class="journey-counter" id="journeyCounter">01 / 10</span>
+      <div class="journey-track">
+        <div class="journey-fill" id="journeyFill"></div>
+      </div>
+    </aside>
+  </section>
+  </div>
+
+  <!-- Main Split-Screen Lookbook -->
+  <main class="lookbook-layout hidden" id="lookbookLayout">
+    <!-- Left Stage: Single-Image Lookbook Canvas -->
+    <section class="look-stage" id="lookStage" aria-label="Interactive Look Stage">
+      <div class="stage-top">
+        <div class="stage-heading" id="stageHeading">
+          <h1>Indian Heritage</h1>
+          <p>Discover traditional styles. Tap the model to inspect pieces.</p>
+        </div>
+
+        <div class="stage-focus-heading hidden" id="stageFocusHeading">
+          <span class="look-eyebrow" id="focusEyebrow">Look 01</span>
+          <h2 id="focusTitle">Kashmiri Kurta &amp; Mojari</h2>
+        </div>
+
+        <div class="stage-controls">
+          <button class="close-focus-btn hidden" id="closeFocusBtn" aria-label="Exit hotspot view">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Runway Lineup (Overview) + Single Focus Stage -->
+      <div class="runway-stage" id="runwayStage">
+        <!-- Flanking Background Models (visible in Overview, fade out on focus) -->
+        <div class="runway-flank flank-left-far" id="flankLeftFar" aria-hidden="true">
+          <img src="assets/look-02.png" alt="" />
+        </div>
+        <div class="runway-flank flank-left" id="flankLeft" title="View previous look">
+          <img src="assets/look-02.png" alt="" />
+        </div>
+
+        <!-- Active Center Model -->
+        <div class="model-frame" id="modelFrame">
+          <img
+            src="assets/look-01.png"
+            alt="Indian model wearing Look 01"
+            class="model-image"
+            id="modelImage"
+          />
+
+          <!-- Interactive Hotspots (shown ONLY after clicking the model) -->
+          <div class="hotspot-layer" id="hotspotLayer"></div>
+        </div>
+
+        <div class="runway-flank flank-right" id="flankRight" title="View next look">
+          <img src="assets/look-02.png" alt="" />
+        </div>
+        <div class="runway-flank flank-right-far" id="flankRightFar" aria-hidden="true">
+          <img src="assets/look-01.png" alt="" />
+        </div>
+      </div>
+
+      <!-- Women / Culture Section Placeholder -->
+      <div class="women-placeholder hidden" id="womenPlaceholder">
+        <span class="look-eyebrow" id="placeholderEyebrow">Women's Heritage</span>
+        <h3 id="placeholderTitle">Updating in a few days</h3>
+        <p id="placeholderDesc">Traditional North → South women's styles are being curated.</p>
+        <button class="swap-photo-btn" id="backToMenBtn" type="button">Explore Men's Collection →</button>
+      </div>
+
+      <div class="stage-footer">
+        <div class="runway-nav" id="runwayNav">
+          <button class="nav-arrow" id="prevLookBtn" aria-label="Previous look">←</button>
+          <div class="mobile-look-meta" id="mobileLookMeta">
+            <span class="mobile-look-name" id="mobileLookName">Kashmiri Pheran</span>
+            <span class="mobile-look-counter" id="mobileLookCounter">01 / 10</span>
+          </div>
+          <div class="look-progress" id="lookProgress"></div>
+          <button class="nav-arrow" id="nextLookBtn" aria-label="Next look">→</button>
+        </div>
+        <span class="stage-hint hidden" id="stageHint">TAP A HOTSPOT TO SHOP THE PIECE</span>
+      </div>
+    </section>
+
+    <!-- Right Sidebar: In This Look -->
+    <aside class="look-sidebar" aria-label="In this look">
+      <div class="sidebar-header">
+        <h2>In this look</h2>
+        <span class="items-count" id="sidebarCount">3 items</span>
+      </div>
+
+      <div class="product-list" id="productList">
+        <!-- Populated by app.js -->
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="complete-row">
+          <div>
+            <p class="complete-title">Complete the look</p>
+            <p class="complete-sub">Ships free across India · COD available</p>
+          </div>
+          <div class="complete-price">
+            <span class="subtotal-label">Subtotal</span>
+            <strong id="lookSubtotal">₹12,997</strong>
+          </div>
+        </div>
+
+        <button class="primary-cta" id="addFullLookBtn">
+          <span>Add full look to bag</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Slide-over Bag Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="bag-drawer hidden" id="bagDrawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h3>Your Bag (<span id="drawerCount">0</span>)</h3>
+      <button class="icon-btn" id="closeDrawerBtn" aria-label="Close bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="bagItemsContainer">
+      <p class="empty-bag">Your bag is empty. Select a piece or add the full look.</p>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="drawer-total-row">
+        <span>Total (incl. GST)</span>
+        <strong id="bagTotal">₹0</strong>
+      </div>
+      <button class="primary-cta" id="checkoutBtn" disabled>
+        <span>Proceed to Checkout</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=79"></script>
+</body>
+</html>

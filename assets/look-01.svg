@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="VASTRA Look 01 - Indian Contemporary Streetwear">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweaterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B6B46"/>
+      <stop offset="55%" stop-color="#4A5838"/>
+      <stop offset="100%" stop-color="#3A462B"/>
+    </linearGradient>
+    <linearGradient id="trouserGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A3427"/>
+      <stop offset="50%" stop-color="#3B281D"/>
+      <stop offset="100%" stop-color="#2B1C14"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C68B63"/>
+      <stop offset="100%" stop-color="#AD724C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pure White Studio Canvas -->
+  <rect width="600" height="900" fill="#FFFFFF"/>
+
+  <!-- Soft Studio Floor Shadow -->
+  <ellipse cx="300" cy="838" rx="125" ry="18" fill="url(#floorShadow)"/>
+
+  <!-- Neck & Head (Indian Male Model) -->
+  <path d="M282 142 L318 142 L322 186 L278 186 Z" fill="#A66B46"/>
+  <!-- Ears -->
+  <ellipse cx="268" cy="116" rx="5" ry="10" fill="#B37650"/>
+  <ellipse cx="332" cy="116" rx="5" ry="10" fill="#B37650"/>
+  <!-- Face -->
+  <path d="M270 92 C270 68, 330 68, 330 92 L328 128 C326 146, 314 156, 300 156 C286 156, 274 146, 272 128 Z" fill="url(#skinGrad)"/>
+  <!-- Hair -->
+  <path d="M268 100 C264 68, 282 54, 302 54 C324 54, 336 70, 332 100 C328 84, 318 76, 300 76 C282 76, 272 84, 268 100 Z" fill="#1C1A19"/>
+  <path d="M273 84 C282 72, 316 70, 327 84 C320 78, 282 78, 273 84 Z" fill="#2A2624"/>
+  <!-- Brows & Eyes -->
+  <path d="M281 104 Q288 101 295 104" stroke="#1F1B1A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M305 104 Q312 101 319 104" stroke="#1F1B1A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <circle cx="288" cy="110" r="2.2" fill="#1A1716"/>
+  <circle cx="312" cy="110" r="2.2" fill="#1A1716"/>
+  <!-- Nose & Subtle Beard/Mustache -->
+  <path d="M300 109 L298 125 L303 127" stroke="#8C5838" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M291 135 Q300 139 309 135" stroke="#6E4128" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M274 128 C278 148, 290 155, 300 155 C310 155, 322 148, 326 128 C322 141, 312 147, 300 147 C288 147, 278 141, 274 128 Z" fill="#221D1B" opacity="0.35"/>
+
+  <!-- Hands -->
+  <path d="M204 428 C201 444, 204 462, 213 466 C220 468, 224 456, 223 440 L220 426 Z" fill="url(#skinGrad)"/>
+  <path d="M396 428 C399 444, 396 462, 387 466 C380 468, 376 456, 377 440 L380 426 Z" fill="url(#skinGrad)"/>
+
+  <!-- Top: Khadi-Weave Oversized Olive Pullover -->
+  <path d="M266 174 C278 184, 322 184, 334 174 L378 192 C394 198, 404 214, 408 238 L418 358 L402 430 L374 428 L372 350 L368 442 C332 448, 268 448, 232 442 L228 350 L226 428 L198 430 L182 358 L192 238 C196 214, 206 198, 222 192 Z" fill="url(#sweaterGrad)"/>
+  <!-- Ribbed Collar -->
+  <path d="M266 174 C278 192, 322 192, 334 174 C326 168, 316 168, 300 172 C284 168, 274 168, 266 174 Z" fill="#3E4B2F"/>
+  <!-- Subtle Vertical Knit Texture Lines -->
+  <g stroke="#344026" stroke-width="1.3" opacity="0.45">
+    <line x1="252" y1="205" x2="248" y2="438"/>
+    <line x1="268" y1="196" x2="266" y2="442"/>
+    <line x1="284" y1="192" x2="284" y2="444"/>
+    <line x1="300" y1="192" x2="300" y2="445"/>
+    <line x1="316" y1="192" x2="316" y2="444"/>
+    <line x1="332" y1="196" x2="334" y2="442"/>
+    <line x1="348" y1="205" x2="352" y2="438"/>
+  </g>
+  <!-- Ribbed Hem & Cuffs -->
+  <path d="M232 432 C268 438, 332 438, 368 432 L368 445 C332 451, 268 451, 232 445 Z" fill="#374329"/>
+  <rect x="197" y="420" width="29" height="12" rx="3" fill="#374329" transform="rotate(4 211 426)"/>
+  <rect x="374" y="420" width="29" height="12" rx="3" fill="#374329" transform="rotate(-4 388 426)"/>
+
+  <!-- Bottoms: Relaxed Handloom Wide Trousers (Earthy Brown) -->
+  <path d="M235 442 L365 442 L374 630 L378 806 L312 808 L302 586 L298 586 L288 808 L222 806 L226 630 Z" fill="url(#trouserGrad)"/>
+  <!-- Trouser Pleats & Drape -->
+  <path d="M262 448 L254 680" stroke="#241710" stroke-width="2" opacity="0.55"/>
+  <path d="M338 448 L346 680" stroke="#241710" stroke-width="2" opacity="0.55"/>
+  <path d="M300 450 L300 584" stroke="#1E120C" stroke-width="2.2" opacity="0.7"/>
+  <!-- Hem Break -->
+  <path d="M222 802 C242 808, 268 808, 288 802" stroke="#241710" stroke-width="2" fill="none"/>
+  <path d="M312 802 C332 808, 358 808, 378 802" stroke="#241710" stroke-width="2" fill="none"/>
+
+  <!-- Footwear: Desi Court Low Sneakers (Off-White & Tan) -->
+  <!-- Left Shoe -->
+  <path d="M232 805 L278 805 L282 826 C282 832, 274 835, 255 835 L224 835 C216 835, 214 826, 222 818 Z" fill="#F2EFE9" stroke="#D5CFC5" stroke-width="1.2"/>
+  <path d="M218 828 L281 828 L281 835 L220 835 Z" fill="#C9A882"/>
+  <!-- Right Shoe -->
+  <path d="M322 805 L368 805 L378 818 C386 826, 384 835, 376 835 L345 835 C326 835, 318 832, 318 826 Z" fill="#F2EFE9" stroke="#D5CFC5" stroke-width="1.2"/>
+  <path d="M319 828 L382 828 L380 835 L319 835 Z" fill="#C9A882"/>
+</svg>
