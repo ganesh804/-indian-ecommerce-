@@ -231,13 +231,13 @@ body {
   }
 
   .hero-model-wrap {
-    right: -2%;
+    right: 0;
     height: 48vh;
     opacity: 1;
   }
 
   .hero-model-img {
-    max-width: none;
+    max-width: 74vw;
   }
 }
 
@@ -644,13 +644,7 @@ body {
 
   .journey-arch-wrap,
   .journey-scene.is-reversed .journey-arch-wrap {
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    width: 100%;
-    height: 220px;
-    margin-bottom: 16px;
+    display: none;
   }
 
   .journey-text-block,
@@ -1134,19 +1128,40 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
+  gap: 12px;
+  padding: 28px;
+}
+
+.coming-soon-brand {
+  display: inline-flex;
+  align-items: center;
   gap: 10px;
-  padding: 24px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: #111111;
+  margin-bottom: 6px;
 }
 
 .women-placeholder h3 {
-  font-size: clamp(24px, 2.6vw, 32px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #080808;
+}
+
+.coming-soon-rule {
+  width: 48px;
+  height: 1.5px;
+  background: #b58d4c;
+  margin: 2px 0;
 }
 
 .women-placeholder p {
   font-size: 14px;
   color: var(--muted);
+  max-width: 380px;
   margin-bottom: 8px;
 }
 
@@ -1521,6 +1536,118 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
+/* Order Successful Page / Overlay */
+.order-success-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.order-success-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border: 1px solid #e6dfd1;
+  border-radius: 20px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+  animation: orderPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.order-check-wrap {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+}
+
+.order-check-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.order-check-circle {
+  stroke-dasharray: 176;
+  stroke-dashoffset: 176;
+  animation: drawCircle 0.6s ease-out 0.1s forwards;
+}
+
+.order-check-tick {
+  stroke-dasharray: 42;
+  stroke-dashoffset: 42;
+  animation: drawTick 0.36s ease-out 0.55s forwards;
+}
+
+.order-brand-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: #b58d4c;
+  margin-bottom: 6px;
+}
+
+.order-success-card h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 34px;
+  font-weight: 500;
+  color: #080808;
+  margin-bottom: 10px;
+}
+
+.order-success-sub {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+.order-meta-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #faf8f4;
+  border: 1px solid #ece5d8;
+  border-radius: 12px;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.order-success-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@keyframes orderPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawCircle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drawTick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .search-pill {
@@ -1552,11 +1679,65 @@ body {
 
 @media (max-width: 768px) {
   .site-header {
-    padding: 0 14px;
+    padding: 0 12px;
+    gap: 8px;
   }
 
   .brand-name {
     display: none;
+  }
+
+  .main-nav {
+    position: static;
+    transform: none;
+    gap: 14px;
+  }
+
+  .main-nav a {
+    font-size: 13px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .home-hero {
+    min-height: calc(100svh - 64px);
+    padding: 28px 20px 24px;
+  }
+
+  .hero-centered {
+    gap: 18px;
+  }
+
+  .welcome-sub {
+    font-size: clamp(16px, 4.4vw, 20px);
+    margin-bottom: 14px;
+  }
+
+  .brand-display {
+    font-size: clamp(30px, 8.6vw, 42px);
+    letter-spacing: 0.2em;
+    margin-bottom: 10px;
+  }
+
+  .brand-tagline {
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+  }
+
+  .hero-palace-img {
+    object-position: 62% bottom;
+  }
+
+  .hero-model-wrap {
+    right: 0;
+    height: 46%;
+    max-height: 380px;
+  }
+
+  .hero-model-img {
+    max-width: 72vw;
   }
 
   .runway-stage {

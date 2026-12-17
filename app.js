@@ -637,6 +637,12 @@ const els = {
   bagTotal: document.getElementById('bagTotal'),
   checkoutBtn: document.getElementById('checkoutBtn'),
   searchInput: document.getElementById('searchInput'),
+  accountBtn: document.getElementById('accountBtn'),
+  orderSuccessModal: document.getElementById('orderSuccessModal'),
+  orderSuccessId: document.getElementById('orderSuccessId'),
+  orderSuccessSummary: document.getElementById('orderSuccessSummary'),
+  orderContinueBtn: document.getElementById('orderContinueBtn'),
+  orderHomeBtn: document.getElementById('orderHomeBtn'),
   toast: document.getElementById('toast')
 };
 
@@ -966,8 +972,41 @@ els.bagItemsContainer.addEventListener('click', (e) => {
 });
 
 els.checkoutBtn.addEventListener('click', () => {
-  showToast('Checkout demo — Indian UPI / Card / COD ready!');
+  if (state.bag.length === 0) return;
+  const totalCount = state.bag.reduce((sum, item) => sum + item.qty, 0);
+  const totalAmount = state.bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const orderCode = `VST-${Math.floor(100000 + Math.random() * 900000)}`;
+
+  if (els.orderSuccessId) els.orderSuccessId.textContent = `Order #${orderCode}`;
+  if (els.orderSuccessSummary) {
+    els.orderSuccessSummary.textContent = `${totalCount} ${totalCount === 1 ? 'item' : 'items'} · ${formatINR(totalAmount)}`;
+  }
+
+  state.bag = [];
+  renderBag();
+  renderProducts(els.searchInput.value);
+  closeDrawer();
+  if (els.orderSuccessModal) els.orderSuccessModal.classList.remove('hidden');
 });
+
+if (els.orderContinueBtn) {
+  els.orderContinueBtn.addEventListener('click', () => {
+    els.orderSuccessModal.classList.add('hidden');
+    setSection('men');
+  });
+}
+
+if (els.orderHomeBtn) {
+  els.orderHomeBtn.addEventListener('click', () => {
+    els.orderSuccessModal.classList.add('hidden');
+    setSection('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+if (els.accountBtn) {
+  els.accountBtn.addEventListener('click', () => setSection('account'));
+}
 
 els.searchInput.addEventListener('input', (e) => {
   renderProducts(e.target.value);
@@ -979,7 +1018,7 @@ function setSection(section) {
   });
 
   const isHome = section === 'home';
-  const isPlaceholder = section === 'women' || section === 'culture';
+  const isPlaceholder = section === 'women' || section === 'culture' || section === 'account';
   state.isWomen = isPlaceholder;
 
   els.homeView.classList.toggle('hidden', !isHome);
@@ -995,14 +1034,19 @@ function setSection(section) {
 
   if (section === 'culture') {
     els.placeholderEyebrow.textContent = 'Indian Culture & Craft';
-    els.placeholderTitle.textContent = 'Updating in a few days';
+    els.placeholderTitle.textContent = 'Coming Soon..';
     els.placeholderDesc.textContent =
       'Stories of North → South handlooms, weaves & regional heritage are being curated.';
   } else if (section === 'women') {
     els.placeholderEyebrow.textContent = "Women's Heritage";
-    els.placeholderTitle.textContent = 'Updating in a few days';
+    els.placeholderTitle.textContent = 'Coming Soon..';
     els.placeholderDesc.textContent =
       "Traditional North → South women's styles are being curated.";
+  } else if (section === 'account') {
+    els.placeholderEyebrow.textContent = 'VASTRA Atelier Account';
+    els.placeholderTitle.textContent = 'Coming Soon..';
+    els.placeholderDesc.textContent =
+      'Member profiles, saved looks & order tracking are arriving shortly.';
   }
 
   els.runwayStage.classList.toggle('hidden', isPlaceholder);
@@ -1215,12 +1259,13 @@ function renderHeritageJourney() {
       desc: look.title
     };
 
+    const loadAttr = index === 0 ? 'eager' : 'lazy';
     const mapHtml = MAP_IMAGES[look.id]
-      ? `<img src="${MAP_IMAGES[look.id]}?v=71" alt="" class="journey-model-map" aria-hidden="true" loading="lazy" />`
+      ? `<img src="${MAP_IMAGES[look.id]}?v=71" alt="" class="journey-model-map" aria-hidden="true" loading="${loadAttr}" decoding="async" />`
       : '';
 
     const archHtml = ARCH_IMAGES[look.id]
-      ? `<div class="journey-arch-wrap"><img src="${ARCH_IMAGES[look.id]}?v=85" alt="${meta.region} heritage architecture" class="journey-arch-img" loading="lazy" /></div>`
+      ? `<div class="journey-arch-wrap"><img src="${ARCH_IMAGES[look.id]}?v=89" alt="${meta.region} heritage architecture" class="journey-arch-img" loading="${loadAttr}" decoding="async" /></div>`
       : '';
 
     return `
@@ -1232,7 +1277,8 @@ function renderHeritageJourney() {
               src="${look.image}"
               alt="${look.alt}"
               class="journey-model-img"
-              loading="lazy"
+              loading="${loadAttr}"
+              decoding="async"
             />
           </div>
         </div>

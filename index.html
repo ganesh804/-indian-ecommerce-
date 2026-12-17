@@ -7,7 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=87" />
+  <link rel="preload" as="image" href="assets/palace-hero.jpg?v=26" />
+  <link rel="preload" as="image" href="assets/home-model.png?v=79" />
+  <link rel="stylesheet" href="styles.css?v=89" />
 </head>
 <body>
   <!-- Top Navigation -->
@@ -36,7 +38,7 @@
         <input type="search" placeholder="Search" aria-label="Search products" id="searchInput" />
       </div>
 
-      <button class="icon-btn" aria-label="Account" title="Account">
+      <button class="icon-btn" id="accountBtn" aria-label="Account" title="Account">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <circle cx="12" cy="8" r="4" />
           <path d="M4 20c0-3.8 3.6-6 8-6s8 2.2 8 6" />
@@ -82,6 +84,8 @@
         alt="Grand sunlit Mysore Palace architectural background"
         class="hero-palace-img"
         id="heroPalaceImg"
+        fetchpriority="high"
+        decoding="async"
       />
     </div>
 
@@ -91,6 +95,8 @@
         src="assets/home-model.png?v=79"
         alt=""
         class="hero-model-img"
+        fetchpriority="high"
+        decoding="async"
       />
     </div>
   </section>
@@ -137,10 +143,10 @@
       <div class="runway-stage" id="runwayStage">
         <!-- Flanking Background Models (visible in Overview, fade out on focus) -->
         <div class="runway-flank flank-left-far" id="flankLeftFar" aria-hidden="true">
-          <img src="assets/look-02.png" alt="" />
+          <img src="assets/look-02.png" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="runway-flank flank-left" id="flankLeft" title="View previous look">
-          <img src="assets/look-02.png" alt="" />
+          <img src="assets/look-02.png" alt="" loading="lazy" decoding="async" />
         </div>
 
         <!-- Active Center Model -->
@@ -150,6 +156,7 @@
             alt="Indian model wearing Look 01"
             class="model-image"
             id="modelImage"
+            decoding="async"
           />
 
           <!-- Interactive Hotspots (shown ONLY after clicking the model) -->
@@ -157,17 +164,25 @@
         </div>
 
         <div class="runway-flank flank-right" id="flankRight" title="View next look">
-          <img src="assets/look-02.png" alt="" />
+          <img src="assets/look-02.png" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="runway-flank flank-right-far" id="flankRightFar" aria-hidden="true">
-          <img src="assets/look-01.png" alt="" />
+          <img src="assets/look-01.png" alt="" loading="lazy" decoding="async" />
         </div>
       </div>
 
-      <!-- Women / Culture Section Placeholder -->
+      <!-- Women / Culture / Account Branded Coming Soon -->
       <div class="women-placeholder hidden" id="womenPlaceholder">
+        <div class="coming-soon-brand" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M4 6L14 23L24 6H19.5L14 15.6L8.5 6H4Z" fill="#111111" />
+            <circle cx="14" cy="5.5" r="2" fill="#b58d4c" />
+          </svg>
+          <span>V A S T R A</span>
+        </div>
         <span class="look-eyebrow" id="placeholderEyebrow">Women's Heritage</span>
-        <h3 id="placeholderTitle">Updating in a few days</h3>
+        <h3 id="placeholderTitle">Coming Soon..</h3>
+        <div class="coming-soon-rule" aria-hidden="true"></div>
         <p id="placeholderDesc">Traditional North → South women's styles are being curated.</p>
         <button class="swap-photo-btn" id="backToMenBtn" type="button">Explore Men's Collection →</button>
       </div>
@@ -247,6 +262,32 @@
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=87"></script>
+  <!-- Order Successful Overlay -->
+  <section class="order-success-modal hidden" id="orderSuccessModal" aria-modal="true" role="dialog" aria-labelledby="orderSuccessTitle">
+    <div class="order-success-card">
+      <div class="order-check-wrap" aria-hidden="true">
+        <svg class="order-check-svg" viewBox="0 0 64 64" fill="none">
+          <circle class="order-check-circle" cx="32" cy="32" r="28" stroke="#b58d4c" stroke-width="2.5" />
+          <path class="order-check-tick" d="M20 33.5L28 41.5L44.5 24" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <p class="order-brand-tag">V A S T R A</p>
+      <h2 id="orderSuccessTitle">Payment Completed</h2>
+      <p class="order-success-sub">Order Successful — thank you for celebrating Indian heritage with VASTRA. Your curated pieces are being prepared.</p>
+      <div class="order-meta-box">
+        <span id="orderSuccessId">Order #VST-104829</span>
+        <strong id="orderSuccessSummary">0 items · ₹0</strong>
+      </div>
+      <div class="order-success-actions">
+        <button class="primary-cta" id="orderContinueBtn" type="button">
+          <span>Continue Exploring</span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <button class="swap-photo-btn" id="orderHomeBtn" type="button">Back to Home</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js?v=89"></script>
 </body>
 </html>
