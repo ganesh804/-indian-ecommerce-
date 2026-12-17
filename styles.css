@@ -1832,8 +1832,32 @@ body {
   }
 
   .runway-stage {
-    height: 52vh;
-    min-height: 340px;
+    height: clamp(390px, 56svh, 500px);
+    min-height: 390px;
+  }
+
+  .model-frame {
+    height: 92%;
+    max-height: 92%;
+  }
+
+  .look-stage.is-focused .model-frame {
+    transform: scale(1);
+  }
+
+  .pin-tooltip {
+    left: 50%;
+    bottom: calc(100% + 8px);
+    transform: translateX(-50%) translateY(4px);
+    max-width: 210px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    z-index: 5;
+  }
+
+  .hotspot-pin:hover .pin-tooltip,
+  .hotspot-pin.active .pin-tooltip {
+    transform: translateX(-50%) translateY(0);
   }
 
   .flank-left-far,
