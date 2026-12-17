@@ -1220,7 +1220,7 @@ function renderHeritageJourney() {
       : '';
 
     const archHtml = ARCH_IMAGES[look.id]
-      ? `<div class="journey-arch-wrap"><img src="${ARCH_IMAGES[look.id]}?v=72" alt="${meta.region} heritage architecture" class="journey-arch-img" loading="lazy" /></div>`
+      ? `<div class="journey-arch-wrap"><img src="${ARCH_IMAGES[look.id]}?v=85" alt="${meta.region} heritage architecture" class="journey-arch-img" loading="lazy" /></div>`
       : '';
 
     return `
