@@ -1274,7 +1274,7 @@ function renderHeritageJourney() {
           ${mapHtml}
           <div class="journey-model-stage">
             <img
-              src="${look.image}?v=111"
+              src="${look.image}?v=114"
               alt="${look.alt}"
               class="journey-model-img"
               loading="${loadAttr}"
@@ -1289,11 +1289,11 @@ function renderHeritageJourney() {
             <p class="journey-state">${meta.state}</p>
             <h3 class="journey-subtitle">The Heritage of ${meta.region}</h3>
             <p class="journey-desc">${meta.desc}</p>
-            <button class="journey-explore-box" type="button" data-journey-look="${index}">
+            <button class="journey-explore-box" type="button" data-journey-look="${index}" aria-label="Explore the complete look for ${meta.region}">
               <span class="journey-explore-icon" aria-hidden="true">
                 ${getExploreIconSvg(look.id)}
               </span>
-              <span class="journey-explore-text">Explore the rich heritage<br/>of ${meta.region}'s traditional attire.</span>
+              <span class="journey-explore-text">EXPLORE THE COMPLETE LOOK</span>
               <span class="journey-explore-arrow" aria-hidden="true">→</span>
             </button>
           </div>
