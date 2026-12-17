@@ -1274,7 +1274,7 @@ function renderHeritageJourney() {
           ${mapHtml}
           <div class="journey-model-stage">
             <img
-              src="${look.image}"
+              src="${look.image}?v=111"
               alt="${look.alt}"
               class="journey-model-img"
               loading="${loadAttr}"
